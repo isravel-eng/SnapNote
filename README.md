@@ -54,3 +54,40 @@ SnapNote/
 └── README.md
 
 ```
+
+### Thanzil Hussain A — Geometry and rectification
+Python developer
+
+- Image loading and validation
+- RGB / HSV or HSI conversion
+- Board detection and corner detection
+- Perspective transformation
+- Rectified image output
+---
+  
+### Sekar M — Enhancement and cleanup
+  Python developer
+- Histogram processing and contrast enhancement
+- Noise reduction and spatial/frequency filters
+- Sharpening and color enhancement
+- Thresholding, edge detection and morphology
+- Enhanced image output
+---
+  
+### Chidroop MJ — Integration and backend
+  Backend developer
+- Collect and integrate both developers' Python modules
+- Create the complete processing pipeline
+- Build FastAPI endpoints
+- Validate requests and return images and metrics
+- Test and deploy the backend
+---
+  
+### Isravel Y — Android and API integration
+  Android developer
+- Java + XML Android app
+- CameraX and Android Photo Picker
+- Retrofit/OkHttp API communication
+- Display original and processed images
+- Save, share, export and maintain local history
+- Coordinate the API contract with Friend 3
