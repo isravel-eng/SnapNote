@@ -16,3 +16,16 @@ class ImageUploadResponse(BaseModel):
     success: bool
     status: str
     image: ImageUploadMetadata
+
+
+class ImageMetadataResponse(BaseModel):
+    success: bool
+    status: str
+    image: ImageUploadMetadata
+
+
+class ImageDeleteResponse(BaseModel):
+    success: bool
+    status: str
+    image_id: str
+    message: str

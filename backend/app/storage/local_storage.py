@@ -90,7 +90,39 @@ def save_metadata(
     return destination
 
 
-def delete_original(image_id: str, extension: str):
+def get_metadata(image_id: str):
+    path = (
+        settings.storage_path
+        / "metadata"
+        / f"{image_id}.json"
+    )
+
+    if not path.is_file():
+        return None
+
+    with path.open("r", encoding="utf-8") as file:
+        return json.load(file)
+
+
+def get_original_path(
+    image_id: str,
+    extension: str
+):
+    path = (
+        settings.original_storage_path
+        / f"{image_id}.{extension}"
+    )
+
+    if not path.is_file():
+        return None
+
+    return path
+
+
+def delete_original(
+    image_id: str,
+    extension: str
+):
     path = (
         settings.original_storage_path
         / f"{image_id}.{extension}"
@@ -100,15 +132,12 @@ def delete_original(image_id: str, extension: str):
         path.unlink()
 
 
-def get_metadata(image_id: str):
+def delete_metadata(image_id: str):
     path = (
         settings.storage_path
         / "metadata"
         / f"{image_id}.json"
     )
 
-    if not path.exists():
-        return None
-
-    with path.open("r", encoding="utf-8") as file:
-        return json.load(file)
+    if path.exists():
+        path.unlink()
