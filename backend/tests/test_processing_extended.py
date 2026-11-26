@@ -9,6 +9,7 @@ from PIL import Image
 from app.core.config import settings
 
 
+
 def create_image(
     image_format="PNG",
     size=(320, 240),
@@ -16,20 +17,20 @@ def create_image(
     exif=None
 ):
     image = Image.new("RGB", size, color=color)
-
-    if exif:
-        image.info["exif"] = exif
-
     buffer = BytesIO()
+
+    save_options = {}
+
+    if exif is not None:
+        save_options["exif"] = exif
 
     image.save(
         buffer,
         format=image_format,
-        exif=exif if exif else None
+        **save_options
     )
 
     return buffer.getvalue()
-
 
 def upload_image(client, content, filename="test.png", content_type="image/png"):
     return client.post(
