@@ -1,16 +1,22 @@
-
 import warnings
 from io import BytesIO
 
 import numpy as np
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from app.core.config import settings
 from app.core.constants import SUPPORTED_IMAGE_FORMATS
 from app.core.exceptions import SnapNoteError
+from app.utils.validators import validate_image_dimensions
 
 
-def decode_image(content: bytes):
+def decode_image(content: bytes) -> tuple[np.ndarray, str]:
+    """Decode uploaded image bytes into a C-contiguous RGB uint8 array and format."""
+    if not isinstance(content, (bytes, bytearray)) or not content:
+        raise SnapNoteError(
+            "Invalid or empty image payload.",
+            status_code=400
+        )
+
     try:
         with warnings.catch_warnings():
             warnings.simplefilter(
@@ -34,16 +40,7 @@ def decode_image(content: bytes):
                     )
 
                 width, height = source.size
-
-                if (
-                    width > settings.MAX_IMAGE_WIDTH
-                    or height > settings.MAX_IMAGE_HEIGHT
-                    or width * height > settings.MAX_IMAGE_PIXELS
-                ):
-                    raise SnapNoteError(
-                        "Image dimensions exceed the allowed limits.",
-                        status_code=413
-                    )
+                validate_image_dimensions(width, height)
 
                 source.verify()
 
@@ -51,12 +48,14 @@ def decode_image(content: bytes):
                 image = ImageOps.exif_transpose(source)
                 image.load()
 
+                transposed_width, transposed_height = image.size
+                validate_image_dimensions(transposed_width, transposed_height)
+
                 rgb_image = image.convert("RGB")
 
-                image_array = np.asarray(
-                    rgb_image,
-                    dtype=np.uint8
-                ).copy()
+                image_array = np.ascontiguousarray(
+                    np.asarray(rgb_image, dtype=np.uint8)
+                )
 
                 return image_array, image_format
 

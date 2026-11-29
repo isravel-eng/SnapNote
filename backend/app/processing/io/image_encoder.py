@@ -5,6 +5,10 @@ import numpy as np
 from PIL import Image
 
 from app.core.exceptions import SnapNoteError
+from app.processing._validation import (
+    validate_grayscale_mask,
+    validate_rgb_image,
+)
 
 
 def encode_image(
@@ -17,23 +21,7 @@ def encode_image(
 ) -> bytes:
     """Encode an RGB uint8 image into JPEG, PNG, or WebP."""
 
-    if not isinstance(image_array, np.ndarray):
-        raise SnapNoteError(
-            "Expected a NumPy image array.",
-            status_code=400
-        )
-
-    if (
-        image_array.dtype != np.uint8
-        or image_array.ndim != 3
-        or image_array.shape[2] != 3
-        or image_array.shape[0] == 0
-        or image_array.shape[1] == 0
-    ):
-        raise SnapNoteError(
-            "Expected a non-empty RGB uint8 image array.",
-            status_code=400
-        )
+    image_array = validate_rgb_image(image_array)
 
     if (
         not isinstance(image_format, str)
@@ -113,5 +101,38 @@ def encode_image(
     except (OSError, ValueError) as exc:
         raise SnapNoteError(
             f"Unable to encode image as {image_format}.",
+            status_code=400
+        ) from exc
+
+
+def encode_grayscale_png(
+    mask_array: np.ndarray,
+    compression_level: int = 6
+) -> bytes:
+    """Encode a single-channel uint8 mask array (height, width) as lossless PNG."""
+    mask_array = validate_grayscale_mask(mask_array)
+
+    if (
+        isinstance(compression_level, bool)
+        or not isinstance(compression_level, (int, np.integer))
+        or not 0 <= compression_level <= 9
+    ):
+        raise SnapNoteError(
+            "PNG compression level must be an integer between 0 and 9.",
+            status_code=400
+        )
+
+    try:
+        image = Image.fromarray(mask_array, mode="L")
+        buffer = BytesIO()
+        image.save(
+            buffer,
+            format="PNG",
+            compress_level=int(compression_level)
+        )
+        return buffer.getvalue()
+    except (OSError, ValueError) as exc:
+        raise SnapNoteError(
+            "Unable to encode segmentation mask as PNG.",
             status_code=400
         ) from exc

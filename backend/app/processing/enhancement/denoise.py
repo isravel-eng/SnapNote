@@ -5,6 +5,7 @@ import cv2
 import numpy as np
 
 from app.core.exceptions import SnapNoteError
+from app.processing._validation import bgr_to_rgb, rgb_to_bgr
 from app.processing.enhancement._validation import validate_image_array
 
 
@@ -73,8 +74,9 @@ def denoise_image(
         return image_array.copy()
 
     try:
-        denoised = cv2.fastNlMeansDenoisingColored(
-            image_array,
+        image_bgr = rgb_to_bgr(image_array)
+        denoised_bgr = cv2.fastNlMeansDenoisingColored(
+            image_bgr,
             None,
             float(strength),
             float(color_strength),
@@ -82,10 +84,60 @@ def denoise_image(
             search_window_size
         )
 
-        return np.ascontiguousarray(denoised)
+        return bgr_to_rgb(denoised_bgr)
 
     except cv2.error as exc:
         raise SnapNoteError(
             "Unable to denoise image.",
+            status_code=400
+        ) from exc
+
+
+def bilateral_denoise(
+    image_array: np.ndarray,
+    diameter: int = 5,
+    sigma_color: float = 50.0,
+    sigma_space: float = 50.0
+) -> np.ndarray:
+    """Edge-preserving bilateral filter extracted from enhancement experiments."""
+    validate_image_array(image_array)
+
+    if (
+        isinstance(diameter, bool)
+        or not isinstance(diameter, int)
+        or diameter <= 0
+    ):
+        raise SnapNoteError(
+            "Bilateral filter diameter must be a positive integer.",
+            status_code=400
+        )
+
+    for value, label in (
+        (sigma_color, "Sigma color"),
+        (sigma_space, "Sigma space"),
+    ):
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, float, np.integer, np.floating))
+            or not math.isfinite(float(value))
+            or float(value) < 0.0
+        ):
+            raise SnapNoteError(
+                f"{label} must be a non-negative finite number.",
+                status_code=400
+            )
+
+    try:
+        image_bgr = rgb_to_bgr(image_array)
+        filtered_bgr = cv2.bilateralFilter(
+            image_bgr,
+            int(diameter),
+            float(sigma_color),
+            float(sigma_space)
+        )
+        return bgr_to_rgb(filtered_bgr)
+    except cv2.error as exc:
+        raise SnapNoteError(
+            "Unable to apply bilateral denoising.",
             status_code=400
         ) from exc

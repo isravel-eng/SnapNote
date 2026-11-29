@@ -19,7 +19,11 @@ class Settings(BaseSettings):
     MAX_IMAGE_WIDTH: int = 10000
     MAX_IMAGE_HEIGHT: int = 10000
     MAX_IMAGE_PIXELS: int = 40000000
-    
+
+    DEFAULT_OUTPUT_FORMAT: str = "JPEG"
+    DEFAULT_COMPRESSION_QUALITY: int = 90
+    DEFAULT_ENABLE_SEGMENTATION: bool = True
+
     ALLOWED_ORIGINS: str = "*"
 
 
@@ -42,6 +46,10 @@ class Settings(BaseSettings):
     @property
     def processed_storage_path(self) -> Path:
         return self.storage_path / "processed"
+
+    @property
+    def metadata_storage_path(self) -> Path:
+        return self.storage_path / "metadata"
 
 
 @lru_cache
