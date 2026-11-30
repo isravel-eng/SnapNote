@@ -52,7 +52,8 @@ backend/
 │   │   ├── processing.py                    # Request/response Pydantic models
 │   │   └── responses.py                     # Health response schema
 │   ├── services/
-│   │   └── processing_service.py            # Business logic bridging API endpoints, pipeline, and storage
+│   │   ├── processing_service.py            # Business logic bridging API endpoints, pipeline, and storage
+│   │   └── export_service.py               # Image and PDF export logic (compressed variant only)
 │   ├── storage/
 │   │   └── local_storage.py                 # Atomic local filesystem storage, path-traversal checks, cleanup
 │   └── utils/
@@ -112,7 +113,17 @@ Only relative paths (relative to `STORAGE_ROOT`) are stored in metadata JSON. AP
 | `GET` | `/api/v1/processing/{image_id}/enhanced` | Download enhanced full-colour PNG |
 | `GET` | `/api/v1/processing/{image_id}/segmented` | Download optional single-channel segmentation PNG |
 | `GET` | `/api/v1/processing/{image_id}/compressed` | Download compressed enhanced output (`JPEG` by default) |
+| `GET` | `/api/v1/processing/{image_id}/download/image` | **Export** — download the compressed variant as an attachment (`SnapNote_{id}.{ext}`) |
+| `GET` | `/api/v1/processing/{image_id}/download/pdf` | **Export** — download a single-page image-based PDF of the compressed variant (`SnapNote_{id}.pdf`) |
 | `DELETE` | `/api/v1/processing/{image_id}` | Delete original, all processed variants, and metadata JSON |
+
+### Export Notes
+
+- Both export endpoints serve only the **compressed** variant — the final processing stage the Android app demonstrates.
+- The PDF export converts the image using **Pillow only** (no additional PDF library required). The PDF is **image-based** and contains **no searchable text layer**.
+- Transparency (RGBA/LA) is composited onto a white background before PDF encoding.
+- Temporary PDF files are cleaned up automatically after the HTTP response is sent via a background task. No files are permanently duplicated in the storage directory.
+- Internal filesystem paths are never exposed in response headers or bodies.
 
 ### Example Upload Request
 
@@ -122,6 +133,48 @@ curl -X POST "http://127.0.0.1:8000/api/v1/processing/upload" \
   -F "enable_segmentation=true" \
   -F "output_format=JPEG" \
   -F "compression_quality=90"
+```
+
+### Export — Manual Verification
+
+#### PowerShell
+
+```powershell
+# 1. Upload a sample image and capture the image_id
+$resp = Invoke-RestMethod -Method Post `
+    -Uri "http://localhost:8000/api/v1/processing/upload" `
+    -Form @{ file = Get-Item "..\Snapnote\img5.jpeg" }
+$id = $resp.image_id
+
+# 2. Download compressed image
+Invoke-WebRequest `
+    -Uri "http://localhost:8000/api/v1/processing/$id/download/image" `
+    -OutFile "SnapNote_$id.jpg"
+
+# 3. Download image-based PDF
+Invoke-WebRequest `
+    -Uri "http://localhost:8000/api/v1/processing/$id/download/pdf" `
+    -OutFile "SnapNote_$id.pdf"
+```
+
+#### curl
+
+```bash
+IMAGE_ID="<your_image_id>"
+
+# Download compressed image
+curl -OJ "http://localhost:8000/api/v1/processing/$IMAGE_ID/download/image"
+
+# Download image-based PDF
+curl -OJ "http://localhost:8000/api/v1/processing/$IMAGE_ID/download/pdf"
+```
+
+Expected response headers for both endpoints:
+
+```
+HTTP/1.1 200 OK
+content-type: image/jpeg          # (or image/png / image/webp for image; application/pdf for PDF)
+content-disposition: attachment; filename="SnapNote_<image_id>.jpg"
 ```
 
 ## Local Setup and Running

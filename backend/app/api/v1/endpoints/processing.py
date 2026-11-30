@@ -1,5 +1,8 @@
+import os
+
 from fastapi import APIRouter, File, Form, UploadFile
 from fastapi.responses import FileResponse
+from starlette.background import BackgroundTask
 from starlette.concurrency import run_in_threadpool
 
 from app.core.config import settings
@@ -9,6 +12,7 @@ from app.schemas.processing import (
     ImageMetadataResponse,
     ImageUploadResponse,
 )
+from app.services.export_service import generate_pdf_export, get_image_export
 from app.services.processing_service import (
     build_pipeline_config,
     delete_image,
@@ -148,6 +152,78 @@ async def retrieve_segmented_image(image_id: str):
 )
 async def retrieve_compressed_image(image_id: str):
     return await _serve_processed_variant(image_id, "compressed")
+
+
+@router.get(
+    "/{image_id}/download/image",
+    tags=["Export"],
+    summary="Download the compressed image as an attachment",
+    description=(
+        "Returns the final **compressed** variant of a processed image as a "
+        "downloadable attachment. The file is served without re-encoding using "
+        "the original MIME type (JPEG, PNG, or WEBP). The download filename "
+        "follows the pattern ``SnapNote_{image_id}.{ext}``."
+    ),
+    responses={
+        200: {"description": "Compressed image file returned as an attachment."},
+        400: {"description": "Invalid image ID."},
+        404: {"description": "Image or compressed variant not found."},
+        500: {"description": "Unexpected export failure."},
+    },
+)
+async def download_image(image_id: str):
+    """Download the compressed image as a file attachment."""
+    variant_path, media_type, download_filename = await run_in_threadpool(
+        get_image_export,
+        image_id,
+    )
+    return FileResponse(
+        path=variant_path,
+        media_type=media_type,
+        filename=download_filename,
+        headers={
+            "Content-Disposition": f'attachment; filename="{download_filename}"'
+        },
+    )
+
+
+@router.get(
+    "/{image_id}/download/pdf",
+    tags=["Export"],
+    summary="Download a single-page image-based PDF of the compressed image",
+    description=(
+        "Generates and returns a single-page image-based PDF from the final "
+        "**compressed** variant. The image's aspect ratio and orientation are "
+        "preserved. Transparency is flattened onto a white background. "
+        "The PDF is **not** searchable — it contains no OCR text layer. "
+        "The download filename follows the pattern ``SnapNote_{image_id}.pdf``."
+    ),
+    response_class=FileResponse,
+    responses={
+        200: {
+            "content": {"application/pdf": {}},
+            "description": "Single-page image-based PDF returned as an attachment.",
+        },
+        400: {"description": "Invalid image ID."},
+        404: {"description": "Image or compressed variant not found."},
+        500: {"description": "PDF generation failure or unexpected error."},
+    },
+)
+async def download_pdf(image_id: str):
+    """Generate and download a single-page image-based PDF of the compressed image."""
+    tmp_path, download_filename = await run_in_threadpool(
+        generate_pdf_export,
+        image_id,
+    )
+    return FileResponse(
+        path=tmp_path,
+        media_type="application/pdf",
+        filename=download_filename,
+        headers={
+            "Content-Disposition": f'attachment; filename="{download_filename}"'
+        },
+        background=BackgroundTask(os.unlink, str(tmp_path)),
+    )
 
 
 @router.get(
