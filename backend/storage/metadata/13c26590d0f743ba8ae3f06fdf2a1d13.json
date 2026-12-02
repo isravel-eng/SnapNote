@@ -1,0 +1,401 @@
+{
+    "image_id": "13c26590d0f743ba8ae3f06fdf2a1d13",
+    "original_filename": "capture_1796105589745.jpg",
+    "format": "JPEG",
+    "width": 4080,
+    "height": 3072,
+    "channels": 3,
+    "size_bytes": 2428195,
+    "status": "completed",
+    "original": {
+        "image_id": "13c26590d0f743ba8ae3f06fdf2a1d13",
+        "original_filename": "capture_1796105589745.jpg",
+        "format": "JPEG",
+        "extension": "jpg",
+        "width": 4080,
+        "height": 3072,
+        "channels": 3,
+        "size_bytes": 2428195,
+        "raw_image_size_bytes": 37601280
+    },
+    "variants": {
+        "original": {
+            "variant": "original",
+            "format": "JPEG",
+            "media_type": "image/jpeg",
+            "relative_path": "originals/13c26590d0f743ba8ae3f06fdf2a1d13.jpg",
+            "size_bytes": 2428195,
+            "width": 4080,
+            "height": 3072,
+            "channels": 3
+        },
+        "rectified": {
+            "variant": "rectified",
+            "format": "PNG",
+            "media_type": "image/png",
+            "relative_path": "processed/13c26590d0f743ba8ae3f06fdf2a1d13/rectified.png",
+            "size_bytes": 6443002,
+            "width": 4080,
+            "height": 3072,
+            "channels": 3
+        },
+        "enhanced": {
+            "variant": "enhanced",
+            "format": "PNG",
+            "media_type": "image/png",
+            "relative_path": "processed/13c26590d0f743ba8ae3f06fdf2a1d13/enhanced.png",
+            "size_bytes": 11334473,
+            "width": 4080,
+            "height": 3072,
+            "channels": 3
+        },
+        "compressed": {
+            "variant": "compressed",
+            "format": "JPEG",
+            "media_type": "image/jpeg",
+            "relative_path": "processed/13c26590d0f743ba8ae3f06fdf2a1d13/compressed.jpg",
+            "size_bytes": 1449484,
+            "width": 4080,
+            "height": 3072,
+            "channels": 3
+        },
+        "segmented": {
+            "variant": "segmented",
+            "format": "PNG",
+            "media_type": "image/png",
+            "relative_path": "processed/13c26590d0f743ba8ae3f06fdf2a1d13/segmented.png",
+            "size_bytes": 47720,
+            "width": 4080,
+            "height": 3072,
+            "channels": 1
+        }
+    },
+    "timeline": {
+        "uploaded_at": "2026-12-01T06:13:19.549458+00:00",
+        "processing_started_at": "2026-12-01T06:13:19.549458+00:00",
+        "processing_completed_at": "2026-12-01T06:13:24.507120+00:00",
+        "total_duration_ms": 4957.368,
+        "stages": [
+            {
+                "sequence": 1,
+                "stage": "decode",
+                "status": "completed",
+                "started_at": "2026-12-01T06:13:19.549458+00:00",
+                "completed_at": "2026-12-01T06:13:19.746147+00:00",
+                "duration_ms": 196.601,
+                "error": null,
+                "warning": null,
+                "metadata": {
+                    "format": "JPEG",
+                    "width": 4080,
+                    "height": 3072,
+                    "channels": 3,
+                    "input_size_bytes": 2428195,
+                    "raw_image_size_bytes": 37601280
+                }
+            },
+            {
+                "sequence": 2,
+                "stage": "geometry",
+                "status": "completed",
+                "started_at": "2026-12-01T06:13:19.746147+00:00",
+                "completed_at": "2026-12-01T06:13:20.075063+00:00",
+                "duration_ms": 328.517,
+                "error": null,
+                "warning": "Automatic board boundary detection did not find a reliable four-corner board; original image retained.",
+                "metadata": {
+                    "board_detected": false,
+                    "rectification_applied": false,
+                    "manual_correction": false,
+                    "corners": null,
+                    "rectified_width": 4080,
+                    "rectified_height": 3072,
+                    "warning": "Automatic board boundary detection did not find a reliable four-corner board; original image retained."
+                }
+            },
+            {
+                "sequence": 3,
+                "stage": "enhancement",
+                "status": "completed",
+                "started_at": "2026-12-01T06:13:20.075063+00:00",
+                "completed_at": "2026-12-01T06:13:21.057096+00:00",
+                "duration_ms": 981.582,
+                "error": null,
+                "warning": null,
+                "metadata": {
+                    "enhancement_applied": true,
+                    "operations_applied": [
+                        "clahe_lab",
+                        "bilateral_denoise",
+                        "unsharp_mask",
+                        "hsv_saturation_boost"
+                    ],
+                    "parameters": {
+                        "contrast": {
+                            "method": "CLAHE_LAB",
+                            "clip_limit": 2.0,
+                            "tile_grid_size": [
+                                8,
+                                8
+                            ]
+                        },
+                        "denoise": {
+                            "method": "bilateral",
+                            "d": 5,
+                            "sigma_color": 50.0,
+                            "sigma_space": 50.0
+                        },
+                        "sharpen": {
+                            "method": "unsharp_mask",
+                            "sigma": 1.5,
+                            "alpha": 1.4,
+                            "beta": -0.4
+                        },
+                        "colour": {
+                            "method": "hsv_saturation",
+                            "scale": 1.15
+                        },
+                        "fft_filtering": "documented_optional_not_applied"
+                    },
+                    "diagnostics": {
+                        "input_mean_brightness": 147.42,
+                        "input_contrast_std": 40.93,
+                        "output_mean_brightness": 147.48,
+                        "output_contrast_std": 36.95,
+                        "lighting_observation": "moderate"
+                    },
+                    "warning": null
+                }
+            },
+            {
+                "sequence": 4,
+                "stage": "segmentation",
+                "status": "completed",
+                "started_at": "2026-12-01T06:13:21.057096+00:00",
+                "completed_at": "2026-12-01T06:13:21.172695+00:00",
+                "duration_ms": 116.388,
+                "error": null,
+                "warning": null,
+                "metadata": {
+                    "enabled": true,
+                    "method": "adaptive",
+                    "threshold_parameters": {
+                        "adaptive_method": "gaussian",
+                        "block_size": 15,
+                        "c": 5.0
+                    },
+                    "morphology": {
+                        "operation": "close",
+                        "kernel_size": 3,
+                        "iterations": 1
+                    },
+                    "channel_format": "single_channel_uint8",
+                    "width": 4080,
+                    "height": 3072,
+                    "dark_pixel_ratio": 0.0089,
+                    "bright_pixel_ratio": 0.9911
+                }
+            },
+            {
+                "sequence": 5,
+                "stage": "compression",
+                "status": "completed",
+                "started_at": "2026-12-01T06:13:21.172695+00:00",
+                "completed_at": "2026-12-01T06:13:21.304582+00:00",
+                "duration_ms": 131.482,
+                "error": null,
+                "warning": null,
+                "metadata": {
+                    "format": "JPEG",
+                    "quality": 90,
+                    "enhanced_raw_size_bytes": 37601280,
+                    "compressed_size_bytes": 1449484,
+                    "compression_ratio": 25.9411,
+                    "space_savings_percent": 96.15
+                }
+            },
+            {
+                "sequence": 6,
+                "stage": "storage",
+                "status": "completed",
+                "started_at": "2026-12-01T06:13:21.304582+00:00",
+                "completed_at": "2026-12-01T06:13:24.507120+00:00",
+                "duration_ms": 3202.591,
+                "error": null,
+                "warning": null,
+                "metadata": {
+                    "stored_variants": [
+                        "original",
+                        "rectified",
+                        "enhanced",
+                        "compressed",
+                        "segmented"
+                    ],
+                    "relative_paths": {
+                        "original": "originals/13c26590d0f743ba8ae3f06fdf2a1d13.jpg",
+                        "rectified": "processed/13c26590d0f743ba8ae3f06fdf2a1d13/rectified.png",
+                        "enhanced": "processed/13c26590d0f743ba8ae3f06fdf2a1d13/enhanced.png",
+                        "compressed": "processed/13c26590d0f743ba8ae3f06fdf2a1d13/compressed.jpg",
+                        "segmented": "processed/13c26590d0f743ba8ae3f06fdf2a1d13/segmented.png"
+                    }
+                }
+            }
+        ]
+    },
+    "metrics": {
+        "input_size_bytes": 2428195,
+        "raw_image_size_bytes": 37601280,
+        "enhanced_raw_size_bytes": 37601280,
+        "compressed_size_bytes": 1449484,
+        "compression_ratio": 25.9411,
+        "space_savings_percent": 96.15,
+        "compression_ratio_vs_raw": 25.9411,
+        "compression_ratio_vs_input": 1.6752,
+        "space_savings_vs_raw_percent": 96.15,
+        "space_savings_vs_input_percent": 40.31,
+        "total_duration_ms": 4957.368,
+        "stage_durations_ms": {
+            "decode": 196.601,
+            "geometry": 328.517,
+            "enhancement": 981.582,
+            "segmentation": 116.388,
+            "compression": 131.482,
+            "storage": 3202.591
+        },
+        "board_detected": false,
+        "rectification_applied": false,
+        "manual_correction": false,
+        "original_width": 4080,
+        "original_height": 3072,
+        "processed_width": 4080,
+        "processed_height": 3072
+    },
+    "stages": {
+        "decode": {
+            "sequence": 1,
+            "status": "completed",
+            "duration_ms": 196.601,
+            "format": "JPEG",
+            "width": 4080,
+            "height": 3072,
+            "channels": 3,
+            "input_size_bytes": 2428195,
+            "raw_image_size_bytes": 37601280
+        },
+        "geometry": {
+            "sequence": 2,
+            "status": "completed",
+            "duration_ms": 328.517,
+            "warning": "Automatic board boundary detection did not find a reliable four-corner board; original image retained.",
+            "board_detected": false,
+            "rectification_applied": false,
+            "manual_correction": false,
+            "corners": null,
+            "rectified_width": 4080,
+            "rectified_height": 3072
+        },
+        "enhancement": {
+            "sequence": 3,
+            "status": "completed",
+            "duration_ms": 981.582,
+            "enhancement_applied": true,
+            "operations_applied": [
+                "clahe_lab",
+                "bilateral_denoise",
+                "unsharp_mask",
+                "hsv_saturation_boost"
+            ],
+            "parameters": {
+                "contrast": {
+                    "method": "CLAHE_LAB",
+                    "clip_limit": 2.0,
+                    "tile_grid_size": [
+                        8,
+                        8
+                    ]
+                },
+                "denoise": {
+                    "method": "bilateral",
+                    "d": 5,
+                    "sigma_color": 50.0,
+                    "sigma_space": 50.0
+                },
+                "sharpen": {
+                    "method": "unsharp_mask",
+                    "sigma": 1.5,
+                    "alpha": 1.4,
+                    "beta": -0.4
+                },
+                "colour": {
+                    "method": "hsv_saturation",
+                    "scale": 1.15
+                },
+                "fft_filtering": "documented_optional_not_applied"
+            },
+            "diagnostics": {
+                "input_mean_brightness": 147.42,
+                "input_contrast_std": 40.93,
+                "output_mean_brightness": 147.48,
+                "output_contrast_std": 36.95,
+                "lighting_observation": "moderate"
+            },
+            "warning": null
+        },
+        "segmentation": {
+            "sequence": 4,
+            "status": "completed",
+            "duration_ms": 116.388,
+            "enabled": true,
+            "method": "adaptive",
+            "threshold_parameters": {
+                "adaptive_method": "gaussian",
+                "block_size": 15,
+                "c": 5.0
+            },
+            "morphology": {
+                "operation": "close",
+                "kernel_size": 3,
+                "iterations": 1
+            },
+            "channel_format": "single_channel_uint8",
+            "width": 4080,
+            "height": 3072,
+            "dark_pixel_ratio": 0.0089,
+            "bright_pixel_ratio": 0.9911
+        },
+        "compression": {
+            "sequence": 5,
+            "status": "completed",
+            "duration_ms": 131.482,
+            "format": "JPEG",
+            "quality": 90,
+            "enhanced_raw_size_bytes": 37601280,
+            "compressed_size_bytes": 1449484,
+            "compression_ratio": 25.9411,
+            "space_savings_percent": 96.15
+        },
+        "storage": {
+            "sequence": 6,
+            "status": "completed",
+            "duration_ms": 3202.591,
+            "stored_variants": [
+                "original",
+                "rectified",
+                "enhanced",
+                "compressed",
+                "segmented"
+            ],
+            "relative_paths": {
+                "original": "originals/13c26590d0f743ba8ae3f06fdf2a1d13.jpg",
+                "rectified": "processed/13c26590d0f743ba8ae3f06fdf2a1d13/rectified.png",
+                "enhanced": "processed/13c26590d0f743ba8ae3f06fdf2a1d13/enhanced.png",
+                "compressed": "processed/13c26590d0f743ba8ae3f06fdf2a1d13/compressed.jpg",
+                "segmented": "processed/13c26590d0f743ba8ae3f06fdf2a1d13/segmented.png"
+            }
+        }
+    },
+    "warnings": [
+        "Automatic board boundary detection did not find a reliable four-corner board; original image retained."
+    ],
+    "error": null
+}

@@ -1,0 +1,433 @@
+{
+    "image_id": "ca201cdd9c074b168aea39b14dfc7151",
+    "original_filename": "IMG-20261120-WA0016.jpg",
+    "format": "JPEG",
+    "width": 4096,
+    "height": 2304,
+    "channels": 3,
+    "size_bytes": 3073435,
+    "status": "completed",
+    "original": {
+        "image_id": "ca201cdd9c074b168aea39b14dfc7151",
+        "original_filename": "IMG-20261120-WA0016.jpg",
+        "format": "JPEG",
+        "extension": "jpg",
+        "width": 4096,
+        "height": 2304,
+        "channels": 3,
+        "size_bytes": 3073435,
+        "raw_image_size_bytes": 28311552
+    },
+    "variants": {
+        "original": {
+            "variant": "original",
+            "format": "JPEG",
+            "media_type": "image/jpeg",
+            "relative_path": "originals/ca201cdd9c074b168aea39b14dfc7151.jpg",
+            "size_bytes": 3073435,
+            "width": 4096,
+            "height": 2304,
+            "channels": 3
+        },
+        "rectified": {
+            "variant": "rectified",
+            "format": "PNG",
+            "media_type": "image/png",
+            "relative_path": "processed/ca201cdd9c074b168aea39b14dfc7151/rectified.png",
+            "size_bytes": 1656533,
+            "width": 1541,
+            "height": 1371,
+            "channels": 3
+        },
+        "enhanced": {
+            "variant": "enhanced",
+            "format": "PNG",
+            "media_type": "image/png",
+            "relative_path": "processed/ca201cdd9c074b168aea39b14dfc7151/enhanced.png",
+            "size_bytes": 2540773,
+            "width": 1541,
+            "height": 1371,
+            "channels": 3
+        },
+        "compressed": {
+            "variant": "compressed",
+            "format": "JPEG",
+            "media_type": "image/jpeg",
+            "relative_path": "processed/ca201cdd9c074b168aea39b14dfc7151/compressed.jpg",
+            "size_bytes": 432041,
+            "width": 1541,
+            "height": 1371,
+            "channels": 3
+        },
+        "segmented": {
+            "variant": "segmented",
+            "format": "PNG",
+            "media_type": "image/png",
+            "relative_path": "processed/ca201cdd9c074b168aea39b14dfc7151/segmented.png",
+            "size_bytes": 53921,
+            "width": 1541,
+            "height": 1371,
+            "channels": 1
+        }
+    },
+    "timeline": {
+        "uploaded_at": "2026-11-30T16:33:21.630359+00:00",
+        "processing_started_at": "2026-11-30T16:33:21.630359+00:00",
+        "processing_completed_at": "2026-11-30T16:33:23.355154+00:00",
+        "total_duration_ms": 1725.46,
+        "stages": [
+            {
+                "sequence": 1,
+                "stage": "decode",
+                "status": "completed",
+                "started_at": "2026-11-30T16:33:21.630359+00:00",
+                "completed_at": "2026-11-30T16:33:21.911896+00:00",
+                "duration_ms": 282.111,
+                "error": null,
+                "warning": null,
+                "metadata": {
+                    "format": "JPEG",
+                    "width": 4096,
+                    "height": 2304,
+                    "channels": 3,
+                    "input_size_bytes": 3073435,
+                    "raw_image_size_bytes": 28311552
+                }
+            },
+            {
+                "sequence": 2,
+                "stage": "geometry",
+                "status": "completed",
+                "started_at": "2026-11-30T16:33:21.911896+00:00",
+                "completed_at": "2026-11-30T16:33:22.309941+00:00",
+                "duration_ms": 397.816,
+                "error": null,
+                "warning": null,
+                "metadata": {
+                    "board_detected": true,
+                    "rectification_applied": true,
+                    "manual_correction": false,
+                    "corners": [
+                        [
+                            908.0,
+                            945.0
+                        ],
+                        [
+                            2359.0,
+                            525.0
+                        ],
+                        [
+                            2502.0,
+                            1667.0
+                        ],
+                        [
+                            1098.0,
+                            2303.0
+                        ]
+                    ],
+                    "rectified_width": 1541,
+                    "rectified_height": 1371,
+                    "warning": null
+                }
+            },
+            {
+                "sequence": 3,
+                "stage": "enhancement",
+                "status": "completed",
+                "started_at": "2026-11-30T16:33:22.309941+00:00",
+                "completed_at": "2026-11-30T16:33:22.644014+00:00",
+                "duration_ms": 333.868,
+                "error": null,
+                "warning": null,
+                "metadata": {
+                    "enhancement_applied": true,
+                    "operations_applied": [
+                        "clahe_lab",
+                        "bilateral_denoise",
+                        "unsharp_mask",
+                        "hsv_saturation_boost"
+                    ],
+                    "parameters": {
+                        "contrast": {
+                            "method": "CLAHE_LAB",
+                            "clip_limit": 2.0,
+                            "tile_grid_size": [
+                                8,
+                                8
+                            ]
+                        },
+                        "denoise": {
+                            "method": "bilateral",
+                            "d": 5,
+                            "sigma_color": 50.0,
+                            "sigma_space": 50.0
+                        },
+                        "sharpen": {
+                            "method": "unsharp_mask",
+                            "sigma": 1.5,
+                            "alpha": 1.4,
+                            "beta": -0.4
+                        },
+                        "colour": {
+                            "method": "hsv_saturation",
+                            "scale": 1.15
+                        },
+                        "fft_filtering": "documented_optional_not_applied"
+                    },
+                    "diagnostics": {
+                        "input_mean_brightness": 129.6,
+                        "input_contrast_std": 29.09,
+                        "output_mean_brightness": 132.17,
+                        "output_contrast_std": 34.39,
+                        "lighting_observation": "moderate"
+                    },
+                    "warning": null
+                }
+            },
+            {
+                "sequence": 4,
+                "stage": "segmentation",
+                "status": "completed",
+                "started_at": "2026-11-30T16:33:22.644014+00:00",
+                "completed_at": "2026-11-30T16:33:22.660779+00:00",
+                "duration_ms": 16.832,
+                "error": null,
+                "warning": null,
+                "metadata": {
+                    "enabled": true,
+                    "method": "adaptive",
+                    "threshold_parameters": {
+                        "adaptive_method": "gaussian",
+                        "block_size": 15,
+                        "c": 5.0
+                    },
+                    "morphology": {
+                        "operation": "close",
+                        "kernel_size": 3,
+                        "iterations": 1
+                    },
+                    "channel_format": "single_channel_uint8",
+                    "width": 1541,
+                    "height": 1371,
+                    "dark_pixel_ratio": 0.0768,
+                    "bright_pixel_ratio": 0.9232
+                }
+            },
+            {
+                "sequence": 5,
+                "stage": "compression",
+                "status": "completed",
+                "started_at": "2026-11-30T16:33:22.660779+00:00",
+                "completed_at": "2026-11-30T16:33:22.690282+00:00",
+                "duration_ms": 29.617,
+                "error": null,
+                "warning": null,
+                "metadata": {
+                    "format": "JPEG",
+                    "quality": 90,
+                    "enhanced_raw_size_bytes": 6338133,
+                    "compressed_size_bytes": 432041,
+                    "compression_ratio": 14.6702,
+                    "space_savings_percent": 93.18
+                }
+            },
+            {
+                "sequence": 6,
+                "stage": "storage",
+                "status": "completed",
+                "started_at": "2026-11-30T16:33:22.690282+00:00",
+                "completed_at": "2026-11-30T16:33:23.355154+00:00",
+                "duration_ms": 665.022,
+                "error": null,
+                "warning": null,
+                "metadata": {
+                    "stored_variants": [
+                        "original",
+                        "rectified",
+                        "enhanced",
+                        "compressed",
+                        "segmented"
+                    ],
+                    "relative_paths": {
+                        "original": "originals/ca201cdd9c074b168aea39b14dfc7151.jpg",
+                        "rectified": "processed/ca201cdd9c074b168aea39b14dfc7151/rectified.png",
+                        "enhanced": "processed/ca201cdd9c074b168aea39b14dfc7151/enhanced.png",
+                        "compressed": "processed/ca201cdd9c074b168aea39b14dfc7151/compressed.jpg",
+                        "segmented": "processed/ca201cdd9c074b168aea39b14dfc7151/segmented.png"
+                    }
+                }
+            }
+        ]
+    },
+    "metrics": {
+        "input_size_bytes": 3073435,
+        "raw_image_size_bytes": 28311552,
+        "enhanced_raw_size_bytes": 6338133,
+        "compressed_size_bytes": 432041,
+        "compression_ratio": 14.6702,
+        "space_savings_percent": 93.18,
+        "compression_ratio_vs_raw": 14.6702,
+        "compression_ratio_vs_input": 7.1138,
+        "space_savings_vs_raw_percent": 93.18,
+        "space_savings_vs_input_percent": 85.94,
+        "total_duration_ms": 1725.46,
+        "stage_durations_ms": {
+            "decode": 282.111,
+            "geometry": 397.816,
+            "enhancement": 333.868,
+            "segmentation": 16.832,
+            "compression": 29.617,
+            "storage": 665.022
+        },
+        "board_detected": true,
+        "rectification_applied": true,
+        "manual_correction": false,
+        "original_width": 4096,
+        "original_height": 2304,
+        "processed_width": 1541,
+        "processed_height": 1371
+    },
+    "stages": {
+        "decode": {
+            "sequence": 1,
+            "status": "completed",
+            "duration_ms": 282.111,
+            "format": "JPEG",
+            "width": 4096,
+            "height": 2304,
+            "channels": 3,
+            "input_size_bytes": 3073435,
+            "raw_image_size_bytes": 28311552
+        },
+        "geometry": {
+            "sequence": 2,
+            "status": "completed",
+            "duration_ms": 397.816,
+            "board_detected": true,
+            "rectification_applied": true,
+            "manual_correction": false,
+            "corners": [
+                [
+                    908.0,
+                    945.0
+                ],
+                [
+                    2359.0,
+                    525.0
+                ],
+                [
+                    2502.0,
+                    1667.0
+                ],
+                [
+                    1098.0,
+                    2303.0
+                ]
+            ],
+            "rectified_width": 1541,
+            "rectified_height": 1371,
+            "warning": null
+        },
+        "enhancement": {
+            "sequence": 3,
+            "status": "completed",
+            "duration_ms": 333.868,
+            "enhancement_applied": true,
+            "operations_applied": [
+                "clahe_lab",
+                "bilateral_denoise",
+                "unsharp_mask",
+                "hsv_saturation_boost"
+            ],
+            "parameters": {
+                "contrast": {
+                    "method": "CLAHE_LAB",
+                    "clip_limit": 2.0,
+                    "tile_grid_size": [
+                        8,
+                        8
+                    ]
+                },
+                "denoise": {
+                    "method": "bilateral",
+                    "d": 5,
+                    "sigma_color": 50.0,
+                    "sigma_space": 50.0
+                },
+                "sharpen": {
+                    "method": "unsharp_mask",
+                    "sigma": 1.5,
+                    "alpha": 1.4,
+                    "beta": -0.4
+                },
+                "colour": {
+                    "method": "hsv_saturation",
+                    "scale": 1.15
+                },
+                "fft_filtering": "documented_optional_not_applied"
+            },
+            "diagnostics": {
+                "input_mean_brightness": 129.6,
+                "input_contrast_std": 29.09,
+                "output_mean_brightness": 132.17,
+                "output_contrast_std": 34.39,
+                "lighting_observation": "moderate"
+            },
+            "warning": null
+        },
+        "segmentation": {
+            "sequence": 4,
+            "status": "completed",
+            "duration_ms": 16.832,
+            "enabled": true,
+            "method": "adaptive",
+            "threshold_parameters": {
+                "adaptive_method": "gaussian",
+                "block_size": 15,
+                "c": 5.0
+            },
+            "morphology": {
+                "operation": "close",
+                "kernel_size": 3,
+                "iterations": 1
+            },
+            "channel_format": "single_channel_uint8",
+            "width": 1541,
+            "height": 1371,
+            "dark_pixel_ratio": 0.0768,
+            "bright_pixel_ratio": 0.9232
+        },
+        "compression": {
+            "sequence": 5,
+            "status": "completed",
+            "duration_ms": 29.617,
+            "format": "JPEG",
+            "quality": 90,
+            "enhanced_raw_size_bytes": 6338133,
+            "compressed_size_bytes": 432041,
+            "compression_ratio": 14.6702,
+            "space_savings_percent": 93.18
+        },
+        "storage": {
+            "sequence": 6,
+            "status": "completed",
+            "duration_ms": 665.022,
+            "stored_variants": [
+                "original",
+                "rectified",
+                "enhanced",
+                "compressed",
+                "segmented"
+            ],
+            "relative_paths": {
+                "original": "originals/ca201cdd9c074b168aea39b14dfc7151.jpg",
+                "rectified": "processed/ca201cdd9c074b168aea39b14dfc7151/rectified.png",
+                "enhanced": "processed/ca201cdd9c074b168aea39b14dfc7151/enhanced.png",
+                "compressed": "processed/ca201cdd9c074b168aea39b14dfc7151/compressed.jpg",
+                "segmented": "processed/ca201cdd9c074b168aea39b14dfc7151/segmented.png"
+            }
+        }
+    },
+    "warnings": [],
+    "error": null
+}
