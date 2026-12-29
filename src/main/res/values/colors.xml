@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="snapnote_background">#F8FAFC</color>
+    <color name="snapnote_surface">#FFFFFF</color>
+    <color name="snapnote_surface_subtle">#F1F5F9</color>
+    <color name="snapnote_border">#E2E8F0</color>
+
+    <color name="snapnote_text_primary">#111827</color>
+    <color name="snapnote_text_secondary">#4B5563</color>
+    <color name="snapnote_text_muted">#6B7280</color>
+
+    <color name="snapnote_blue">#2563EB</color>
+    <color name="snapnote_blue_dark">#1D4ED8</color>
+    <color name="snapnote_blue_tint">#EFF6FF</color>
+
+    <color name="snapnote_success">#059669</color>
+    <color name="snapnote_success_bg">#ECFDF5</color>
+    <color name="snapnote_warning">#B45309</color>
+    <color name="snapnote_warning_bg">#FFFBEB</color>
+    <color name="snapnote_error">#DC2626</color>
+    <color name="snapnote_error_bg">#FEF2F2</color>
+</resources>
