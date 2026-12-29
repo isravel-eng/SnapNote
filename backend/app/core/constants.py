@@ -40,3 +40,7 @@ ALLOWED_VARIANTS: Final[frozenset[str]] = frozenset({
 })
 
 DEFAULT_COMPRESSION_QUALITY: Final[int] = 90
+
+PPTX_MEDIA_TYPE: Final[str] = (
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+)

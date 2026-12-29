@@ -307,6 +307,13 @@ def get_processed_variant(
 def delete_image(image_id: str) -> bool:
     """Delete the original image, all processed variants, and metadata JSON."""
     metadata = _load_image_metadata(image_id)
+    raw_metadata = get_metadata(image_id)
+    if isinstance(raw_metadata, dict) and raw_metadata.get("collection"):
+        raise SnapNoteError(
+            "Image belongs to a collection; delete it through the collection.",
+            status_code=409,
+            code="IMAGE_IN_COLLECTION",
+        )
     extension = FORMAT_EXTENSIONS[metadata.format]
 
     try:

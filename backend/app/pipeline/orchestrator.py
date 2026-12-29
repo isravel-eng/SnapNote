@@ -1,4 +1,5 @@
 import logging
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
@@ -234,6 +235,7 @@ def run_pipeline(
     config: PipelineConfig | None = None,
     *,
     metadata_saver: Callable[[str, dict[str, Any]], Any] | None = None,
+    uploaded_at: datetime | None = None,
 ) -> PipelineResult:
     """Execute the full deterministic SnapNote processing pipeline.
 
@@ -251,7 +253,7 @@ def run_pipeline(
 
     validate_upload_size(content)
 
-    tracker = TimelineTracker()
+    tracker = TimelineTracker(uploaded_at=uploaded_at)
     warnings: list[str] = []
 
     # 1. Decode uploaded bytes to C-contiguous RGB uint8
@@ -307,11 +309,20 @@ def run_pipeline(
     # 2. Geometry / Board detection & perspective rectification
     tracker.start_stage("geometry")
     try:
+        rectify_kwargs: dict[str, Any] = {}
+        if active_config.strict_corners:
+            rectify_kwargs["strict"] = True
         rectified_rgb, geo_meta = rectify_board(
             decoded_rgb,
             manual_corners=active_config.manual_corners,
+            **rectify_kwargs,
         )
         rectified_rgb = validate_rgb_image(rectified_rgb, require_contiguous=True)
+        if (
+            active_config.manual_corners is not None
+            and not active_config.corners_user_adjusted
+        ):
+            geo_meta["manual_correction"] = False
     except SnapNoteError as exc:
         tracker.fail_stage("geometry", exc.message)
         _persist_failure_state(

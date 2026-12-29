@@ -35,6 +35,18 @@ def validate_image_id(image_id: str) -> str:
     return image_id
 
 
+def validate_collection_id(collection_id: str) -> str:
+    """Validate that a collection ID is a canonical 32-char lowercase hex UUID."""
+    if not isinstance(collection_id, str) or not IMAGE_ID_PATTERN.fullmatch(collection_id):
+        raise SnapNoteError(
+            "Invalid collection ID.",
+            status_code=400,
+            code="INVALID_COLLECTION_ID"
+        )
+
+    return collection_id
+
+
 def validate_image_dimensions(width: int, height: int) -> None:
     """Validate image dimensions against configured width, height, and pixel caps."""
     if (

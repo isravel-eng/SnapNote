@@ -26,6 +26,34 @@ class Settings(BaseSettings):
 
     ALLOWED_ORIGINS: str = "*"
 
+    # Collections (multi-image review and batch processing)
+    COLLECTION_MAX_IMAGES: int = 50
+    COLLECTION_MAX_TOTAL_BYTES: int = 524288000
+    UPLOAD_MAX_FILES_PER_REQUEST: int = 10
+    COLLECTION_IDLE_TTL_HOURS: int = 72
+
+    REVIEW_IMAGE_MAX_EDGE: int = 2048
+    REVIEW_IMAGE_JPEG_QUALITY: int = 85
+
+    PREVIEW_DEFAULT_MAX_EDGE: int = 1024
+    PREVIEW_MIN_EDGE: int = 128
+    PREVIEW_MAX_EDGE: int = 2048
+
+    THUMBNAIL_DEFAULT_MAX_EDGE: int = 320
+    THUMBNAIL_MIN_EDGE: int = 64
+    THUMBNAIL_MAX_EDGE: int = 1024
+
+    # Single worker by default: ~290 MB extra memory per 12 MP job was measured.
+    BATCH_MAX_WORKERS: int = 1
+    # "threaded" (production) or "inline" (deterministic, used by tests)
+    BATCH_EXECUTION_MODE: str = "threaded"
+
+    CORNER_MIN_EDGE_PX: float = 20.0
+    CORNER_MIN_AREA_RATIO: float = 0.01
+    CORNER_MIN_ANGLE_DEG: float = 25.0
+    CORNER_MAX_ASPECT_RATIO: float = 20.0
+    DETECTION_LOW_CONFIDENCE_AREA_RATIO: float = 0.10
+
 
 
     model_config = SettingsConfigDict(
@@ -50,6 +78,10 @@ class Settings(BaseSettings):
     @property
     def metadata_storage_path(self) -> Path:
         return self.storage_path / "metadata"
+
+    @property
+    def collections_storage_path(self) -> Path:
+        return self.storage_path / "collections"
 
 
 @lru_cache

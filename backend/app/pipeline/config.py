@@ -44,6 +44,14 @@ class PipelineConfig(BaseModel):
 
     manual_corners: BoardCorners | None = None
 
+    # Collection workflow: approved corners are already strictly validated and
+    # ordered TL, TR, BR, BL; they must not be silently reordered.
+    strict_corners: bool = False
+
+    # False when the user accepted the auto-detected corners unchanged, so the
+    # recorded manual_correction flag reflects what the user actually did.
+    corners_user_adjusted: bool = True
+
     @field_validator("manual_corners")
     @classmethod
     def _validate_finite_corners(

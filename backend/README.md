@@ -12,7 +12,8 @@ backend/
 │   │   ├── router.py                        # API v1 router (/api/v1)
 │   │   └── endpoints/
 │   │       ├── health.py                    # GET /api/v1/health
-│   │       └── processing.py                # Upload, metadata, variant retrieval, delete endpoints
+│   │       ├── processing.py                # Single-image upload, metadata, variant retrieval, image/PDF export, delete
+│   │       └── collections.py               # Multi-image collections, review/preview/approval, batch processing, PPTX export
 │   ├── core/
 │   │   ├── config.py                        # Pydantic settings (.env)
 │   │   ├── constants.py                     # Formats, extensions, media types, allowlists
@@ -21,6 +22,7 @@ backend/
 │   ├── pipeline/
 │   │   ├── config.py                        # Immutable PipelineConfig (Pydantic)
 │   │   ├── orchestrator.py                  # Deterministic 6-stage run_pipeline()
+│   │   ├── review.py                        # Review-phase analysis and stateless rectified previews
 │   │   ├── result.py                        # PipelineResult, OriginalImageMetadata, VariantArtifact, PipelineMetrics
 │   │   └── timeline.py                      # Fixed stage ordering (1..6), UTC timestamps, perf_counter_ns timings
 │   ├── processing/
@@ -49,12 +51,19 @@ backend/
 │   │       ├── webp.py
 │   │       └── result.py
 │   ├── schemas/
-│   │   ├── processing.py                    # Request/response Pydantic models
+│   │   ├── collections.py                   # Collection, review, progress and batch request/response models
+│   │   ├── processing.py                    # Single-image request/response Pydantic models
 │   │   └── responses.py                     # Health response schema
 │   ├── services/
-│   │   ├── processing_service.py            # Business logic bridging API endpoints, pipeline, and storage
-│   │   └── export_service.py               # Image and PDF export logic (compressed variant only)
+│   │   ├── batch_runner.py                  # Bounded ThreadPoolExecutor batch runner & startup recovery
+│   │   ├── collection_export_service.py     # On-demand 16:9 PPTX export (python-pptx) with temp-file cleanup
+│   │   ├── collection_review_service.py     # Multi-upload registration, preview, approval and rejection
+│   │   ├── collection_service.py            # Collection lifecycle, finalization, ordered results & TTL cleanup
+│   │   ├── collection_state.py              # Pure collection/image state transitions and progress math
+│   │   ├── export_service.py                # Single-image JPEG and PDF export logic (compressed variant only)
+│   │   └── processing_service.py            # Single-image business logic bridging API, pipeline, and storage
 │   ├── storage/
+│   │   ├── collection_storage.py            # Collection manifests, per-image review records, locks & assets
 │   │   └── local_storage.py                 # Atomic local filesystem storage, path-traversal checks, cleanup
 │   └── utils/
 │       └── validators.py                    # Upload size, UUID image_id, and image dimension validators
@@ -96,6 +105,15 @@ backend/storage/
 │       └── compressed.jpg         # or .png / .webp if configured
 └── metadata/
     └── {image_id}.json
+└── collections/
+    └── {collection_id}/
+        ├── collection.json        # collection manifest & options
+        ├── images/
+        │   └── {image_id}.review.json
+        ├── review/
+        │   └── {image_id}.jpg     # EXIF-upright review image
+        └── thumbnails/
+            └── {image_id}_{max_edge}.jpg
 ```
 
 Only relative paths (relative to `STORAGE_ROOT`) are stored in metadata JSON. API responses expose relative API download URLs only.
@@ -115,7 +133,22 @@ Only relative paths (relative to `STORAGE_ROOT`) are stored in metadata JSON. AP
 | `GET` | `/api/v1/processing/{image_id}/compressed` | Download compressed enhanced output (`JPEG` by default) |
 | `GET` | `/api/v1/processing/{image_id}/download/image` | **Export** — download the compressed variant as an attachment (`SnapNote_{id}.{ext}`) |
 | `GET` | `/api/v1/processing/{image_id}/download/pdf` | **Export** — download a single-page image-based PDF of the compressed variant (`SnapNote_{id}.pdf`) |
-| `DELETE` | `/api/v1/processing/{image_id}` | Delete original, all processed variants, and metadata JSON |
+| `DELETE` | `/api/v1/processing/{image_id}` | Delete original, all processed variants, and metadata JSON (returns `409` if image belongs to a collection) |
+| `POST` | `/api/v1/collections` | Create a new multi-image processing collection |
+| `GET` | `/api/v1/collections/{collection_id}` | Retrieve collection state, counts, ordered images (`?view=summary\|full`), and export status |
+| `DELETE` | `/api/v1/collections/{collection_id}` | Delete a collection and all associated images and artifacts |
+| `POST` | `/api/v1/collections/{collection_id}/images` | Upload 1–10 images (`files`, optional `client_upload_ids`) for corner detection and review |
+| `GET` | `/api/v1/collections/{collection_id}/progress` | Poll review and batch-processing progress (`in_flight == queued + processing`) |
+| `GET` | `/api/v1/collections/{collection_id}/images/{image_id}` | Retrieve full review, detection, timeline and processing details for one image |
+| `GET` | `/api/v1/collections/{collection_id}/images/{image_id}/original` | Download preserved original bytes (available before and after processing) |
+| `GET` | `/api/v1/collections/{collection_id}/images/{image_id}/review-image` | Retrieve EXIF-upright JPEG for interactive four-corner editing |
+| `POST` | `/api/v1/collections/{collection_id}/images/{image_id}/preview` | Stateless rectified preview JPEG for candidate corners (`TL, TR, BR, BL`) |
+| `PUT` | `/api/v1/collections/{collection_id}/images/{image_id}/approval` | Approve an image with detected or manually adjusted corners (no warp yet) |
+| `DELETE` | `/api/v1/collections/{collection_id}/images/{image_id}` | Reject an image before finalization while preserving original upload order |
+| `GET` | `/api/v1/collections/{collection_id}/images/{image_id}/thumbnail` | Retrieve cached JPEG thumbnail for the gallery grid |
+| `POST` | `/api/v1/collections/{collection_id}/finalize` | Lock collection review (requires all images approved or rejected) |
+| `POST` | `/api/v1/collections/{collection_id}/process` | Start batch processing for approved images (or retry failed with `{"retry_failed": true}`) |
+| `GET` | `/api/v1/collections/{collection_id}/download/pptx` | **Export** — download a 16:9 PowerPoint deck of all completed compressed images in upload order |
 
 ### Export Notes
 
@@ -190,8 +223,10 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env   # or cp .env.example .env on Unix
 
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1
 ```
+
+> **Single-worker deployment requirement (v1):** Collection persistence uses atomic local JSON files with in-process per-collection locks (`threading.RLock`) and an in-process bounded `ThreadPoolExecutor` (`BATCH_MAX_WORKERS=1` by default). Always run with a **single Uvicorn worker process** (`--workers 1`, the default).
 
 Interactive OpenAPI docs are available at `http://127.0.0.1:8000/docs`.
 

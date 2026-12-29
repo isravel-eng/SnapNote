@@ -67,6 +67,7 @@ def initialize_storage() -> None:
     settings.original_storage_path.mkdir(parents=True, exist_ok=True)
     settings.processed_storage_path.mkdir(parents=True, exist_ok=True)
     settings.metadata_storage_path.mkdir(parents=True, exist_ok=True)
+    settings.collections_storage_path.mkdir(parents=True, exist_ok=True)
 
 
 def get_relative_storage_path(path: Path) -> str:
@@ -100,6 +101,11 @@ def _atomic_write(destination: Path, content: bytes) -> None:
         if temporary_path and temporary_path.exists():
             temporary_path.unlink()
         raise
+
+
+def atomic_write_bytes(destination: Path, content: bytes) -> None:
+    """Public wrapper of the atomic write mechanism (temp file + fsync + replace)."""
+    _atomic_write(destination, content)
 
 
 def save_original(
