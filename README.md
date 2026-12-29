@@ -7,43 +7,22 @@ SnapNote/
 │   ├── gradle/
 │   └── README.md
 │
-├── backend/                         # Python backend
+├── backend/                         # Python FastAPI backend (see backend/README.md)
 │   ├── app/
 │   │   ├── main.py                  # FastAPI entry point
-│   │   ├── config.py                # Backend configuration
-│   │   │
-│   │   ├── api/
-│   │   │   └── routes/
-│   │   │       ├── health.py
-│   │   │       ├── processing.py
-│   │   │       └── results.py
-│   │   │
-│   │   ├── processing/
-│   │   │   ├── image_io.py
-│   │   │   ├── geometry.py
-│   │   │   ├── enhancement.py
-│   │   │   ├── segmentation.py
-│   │   │   └── compression.py
-│   │   │
-│   │   ├── services/
-│   │   │   └── pipeline.py
-│   │   │
-│   │   └── schemas/
-│   │       └── response.py
-│   │
-│   ├── notebooks/                   # Jupyter experiments
-│   │   ├── geometry/
-│   │   ├── enhancement/
-│   │   └── segmentation/
-│   │
+│   │   ├── api/v1/endpoints/        # health.py, processing.py
+│   │   ├── core/                    # config.py, constants.py, exceptions.py, logging.py
+│   │   ├── pipeline/                # config.py, orchestrator.py, result.py, timeline.py
+│   │   ├── processing/              # geometry/, enhancement/, segmentation/, compression/, io/
+│   │   ├── schemas/                 # processing.py, responses.py
+│   │   ├── services/                # processing_service.py
+│   │   ├── storage/                 # local_storage.py
+│   │   └── utils/                   # validators.py
+│   ├── storage/                     # originals/, processed/, metadata/
 │   ├── tests/
-│   │   ├── test_geometry.py
-│   │   ├── test_enhancement.py
-│   │   └── test_api.py
-│   │
-│   ├── results/                     # Temporary processed images
 │   ├── requirements.txt
-│   └── .env.example
+│   ├── .env.example
+│   └── README.md
 │
 ├── docs/
 │   ├── API_CONTRACT.md
