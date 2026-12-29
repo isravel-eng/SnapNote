@@ -1,0 +1,140 @@
+<resources>
+    <string name="app_name">SnapNote</string>
+    <string name="brand_wordmark">SnapNote</string>
+
+    <string name="main_subtitle">Capture or upload whiteboard photos to process</string>
+    <string name="main_card_title">Select Image Source</string>
+    <string name="main_card_description">Use your camera to capture photos or pick multiple images (JPEG, PNG, or WEBP up to 10 MB each).</string>
+    <string name="action_camera">Camera</string>
+    <string name="action_upload">Upload</string>
+    <string name="action_retry">Retry</string>
+    <string name="uploading_message">Uploading &amp; processing whiteboard…</string>
+    <string name="uploading_submessage">Running geometry, enhancement, segmentation, and compression on the backend</string>
+
+    <string name="error_no_camera_app">No camera application is available on this device.</string>
+    <string name="error_camera_cancelled">Camera capture cancelled.</string>
+    <string name="error_picker_cancelled">Image selection cancelled.</string>
+    <string name="error_prepare_camera_file">Unable to prepare a temporary file for the camera.</string>
+    <string name="error_generic_upload">Upload failed. Check your connection and try again.</string>
+
+    <string name="processing_subtitle">Sequential processing-output demonstration</string>
+    <string name="action_new_scan">New Image</string>
+    <string name="action_replay">Replay</string>
+    <string name="action_download_image">Download Image</string>
+    <string name="action_download_pdf">Download PDF</string>
+    <string name="action_prev_stage">Previous</string>
+    <string name="action_next_stage">Next</string>
+    <string name="slideshow_paused">Paused</string>
+    <string name="stage_original">Original Image</string>
+    <string name="stage_rectified">Rectified Image</string>
+    <string name="stage_enhanced">Enhanced Image</string>
+    <string name="stage_segmented">Segmented Image</string>
+    <string name="stage_compressed">Compressed Image</string>
+    <string name="stage_counter_format">%1$d / %2$d</string>
+    <string name="loading_metadata">Loading processing metadata…</string>
+    <string name="loading_stage_format">Fetching %1$s (%2$d / %3$d)…</string>
+
+    <string name="info_section_title">Processing Details</string>
+    <string name="label_current_stage">Current Stage</string>
+    <string name="label_stage_progress">Stage Progress</string>
+    <string name="label_original_filename">Original File</string>
+    <string name="label_overall_status">Processing Status</string>
+    <string name="label_warnings">Backend Warnings</string>
+    <string name="value_none">None</string>
+    <string name="value_unknown">Unavailable</string>
+
+    <string name="error_missing_image_id">Missing or invalid image ID. Please upload an image first.</string>
+    <string name="error_no_variants_available">No processed image variants were available to display.</string>
+    <string name="cd_processed_image">Processed whiteboard stage preview</string>
+    <string name="cd_back">Return to upload screen</string>
+
+    <!-- Download strings -->
+    <string name="download_saving">Saving…</string>
+    <string name="download_image_success">Image saved successfully.</string>
+    <string name="download_pdf_success">PDF saved successfully.</string>
+    <string name="download_error_no_id">No image ID available. Please upload an image first.</string>
+    <string name="download_error_server">Server error (%1$d). Please try again.</string>
+    <string name="download_error_network">Network error. Check your connection and try again.</string>
+    <string name="download_error_write">Failed to write file. Please choose a different location.</string>
+    <string name="download_error_cancelled">Save cancelled.</string>
+    <string name="download_error_processing_incomplete">Processing not yet complete. Please wait.</string>
+
+    <!-- Batch collection workflow -->
+    <string name="action_open_collections">Batch Collection</string>
+    <string name="action_resume_collection">Resume Collection</string>
+    <string name="collection_resume_hint">Active session: %1$s</string>
+    <string name="collection_subtitle">Upload multiple whiteboard photos as one session</string>
+    <string name="collection_name_hint">Collection name (e.g. Calculus Lecture 4)</string>
+    <string name="collection_name_default">SnapNote Session</string>
+    <string name="action_pick_multiple">Select Images</string>
+    <string name="action_add_camera">Add Photo</string>
+    <string name="action_upload_collection">Continue</string>
+    <string name="action_retry_failed">Retry Failed</string>
+    <string name="action_open_review">Review Corners</string>
+    <string name="action_open_results">View Progress &amp; Results</string>
+    <string name="action_new_collection">Start New Collection</string>
+    <string name="collection_empty_selection">No images selected yet. Choose multiple gallery photos or take pictures with the camera.</string>
+    <string name="collection_selected_count">%1$d selected</string>
+    <string name="camera_capture_another_title">Photo Added</string>
+    <string name="camera_capture_another_msg">%1$d photo(s) queued in this session. Capture another or continue to upload and review?</string>
+    <string name="action_capture_another">Add Another</string>
+    <string name="action_continue_upload">Continue</string>
+    <string name="collection_upload_progress">Uploading batch %1$d / %2$d…</string>
+    <string name="collection_upload_summary">Uploaded: %1$d accepted, %2$d duplicate, %3$d rejected, %4$d failed</string>
+    <string name="collection_id_label">Session ID: %1$s</string>
+    <string name="collection_add_more_hint">You can add more images while review is still open.</string>
+    <string name="collection_not_reviewable">This collection has already been finalized.</string>
+    <string name="collection_creating">Creating collection…</string>
+    <string name="collection_syncing">Syncing collection with server…</string>
+
+    <!-- Rectification review -->
+    <string name="review_title">Rectification Review</string>
+    <string name="review_progress_format">Review progress: %1$d / %2$d</string>
+    <string name="review_image_of_format">Image %1$d of %2$d</string>
+    <string name="review_status_auto">Auto-detected corners ready</string>
+    <string name="review_status_manual_required">Manual adjustment required — drag TL, TR, BR, BL</string>
+    <string name="review_status_no_detection">Detection failed — place TL, TR, BR, BL manually</string>
+    <string name="review_status_approved">Approved</string>
+    <string name="review_status_rejected">Rejected (excluded from processing)</string>
+    <string name="review_preview_title">Rectified Preview</string>
+    <string name="review_preview_loading">Updating preview…</string>
+    <string name="review_preview_idle">Drag any corner to preview rectification</string>
+    <string name="action_approve">Approve</string>
+    <string name="action_reject">Reject</string>
+    <string name="action_use_detected">Use Detected</string>
+    <string name="action_reset_manual">Reset Corners</string>
+    <string name="action_prev">Prev</string>
+    <string name="action_next">Next</string>
+    <string name="action_add_more_images">Add Image</string>
+    <string name="add_image_sheet_title">Add Image to Session</string>
+    <string name="add_image_sheet_subtitle">New images will be appended without resetting existing reviews.</string>
+    <string name="review_adding_images">Uploading added image(s)…</string>
+    <string name="review_added_images_success">Added %1$d image(s) to this session.</string>
+    <string name="action_finalize_process">Finalize &amp; Process</string>
+    <string name="review_unreviewed_warning">%1$d image(s) still need review before finalizing.</string>
+    <string name="review_loading_image">Loading review image…</string>
+    <string name="review_image_load_error">Could not load review image.</string>
+    <string name="review_image_label">Image #%1$d</string>
+
+    <!-- Batch processing progress & results -->
+    <string name="results_title">Collection Results</string>
+    <string name="results_polling">Processing batch on server…</string>
+    <string name="results_counts_format">%1$d succeeded · %2$d processing · %3$d queued · %4$d failed</string>
+    <string name="results_rejected_format">%1$d rejected (excluded)</string>
+    <string name="results_partial_banner">Partial results: %1$d image(s) excluded or failed.</string>
+    <string name="results_empty">No images in this collection yet.</string>
+    <string name="action_download_pptx">Download PPT</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_delete_collection">Delete</string>
+    <string name="pptx_saving">Saving PPTX…</string>
+    <string name="pptx_saved_success">PPTX saved: %1$s</string>
+    <string name="pptx_saved_partial">Partial PPTX saved (%1$s). %2$d image(s) excluded.</string>
+    <string name="pptx_delete_confirm_title">Delete Collection?</string>
+    <string name="pptx_delete_confirm_msg">This removes the collection from the server and clears your local session reference.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm_delete">Delete</string>
+    <string name="cd_remove_image">Remove image</string>
+    <string name="cd_review_image">Whiteboard review image with corner editor</string>
+    <string name="cd_preview_image">Rectified preview image</string>
+    <string name="stage_load_retry">Tap to retry loading stage</string>
+</resources>
